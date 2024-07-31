@@ -1,12 +1,18 @@
-### YAML Configuration File Documentation for Rust Code
+### YAML Configuration File Documentation
 
-The Rust code provided is designed to process a YAML configuration file for handling molecular sequence data. Below is a detailed documentation of the expected structure and fields of this YAML file.
+The YAML input file sets up the reference sequences...
 
 #### General Structure
 
 The YAML file is expected to contain configuration data for the `SequenceLayoutDesign` struct, primarily focusing on sequence layout in sequencing reads. The key components in the file include settings for merge strategies, read positions, and UMI (Unique Molecular Identifier) configurations.
 
 #### Key Sections and Fields
+
+1. **Aligner Strategy (`aligner`)**:
+    - **Type**: String
+    - **Description**: The aligner to use if the run includes alignment
+    - **Options**: TODO
+    - **Optional**: Yes
 
 1. **Merge Strategy (`merge`)**:
     - **Type**: Enum (`MergeStrategy`)
