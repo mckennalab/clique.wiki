@@ -7,8 +7,9 @@ The underlying sequence and barcodes are combined in: simulate_reads_2024_07_31.
 Barcodes from [freebarcodes](raw.githubusercontent.com/hawkjo/freebarcodes/master/barcode_4sets/barcode_4sets_alphabetical_15-2.txt), using the 15 nucleotide barcodes with two-base error correction.
 
 ## Creating nanopore errors
+We generally want full-length sequences, as this is what we get from amplicon sequencing:
 ```
-badread simulate --reference test_basic_long_read_no_error.fa --quantity 50x | gzip > reads.fastq.gz
+badread simulate --length 15000,100 --reference test_basic_long_read_no_error.fa --quantity 50x | gzip > reads.fastq.gz
 ```
 results:
 ```
