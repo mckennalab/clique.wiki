@@ -1,6 +1,7 @@
 # Simulating long reads
 
-The reference sequence for long reads:
+## Simlulate the underlying sequences
 
-[Long read reference sequence](https://benchling.com/s/seq-CVUYHPtUUYSkyDKjQaOt?m=slm-LcrvRjhOPz5Gc6upA8vT)
+Underlying sequence and barcodes are combined in: simulate_reads_2024_07_31.ipynb
 
+Barcodes from [freebarcodes](raw.githubusercontent.com/hawkjo/freebarcodes/master/barcode_4sets/barcode_4sets_alphabetical_15-2.txt)
