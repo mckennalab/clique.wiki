@@ -1,12 +1,13 @@
 # Simulating long reads
 
-## Simlulate the underlying sequences
+## Simulation of Nanopore reads
+### Simlulate the underlying sequences
 
 The underlying sequence and barcodes are combined in: simulate_reads_2024_07_31.ipynb
 
 Barcodes from [freebarcodes](raw.githubusercontent.com/hawkjo/freebarcodes/master/barcode_4sets/barcode_4sets_alphabetical_15-2.txt), using the 15 nucleotide barcodes with two-base error correction.
 
-## Creating nanopore errors
+### Creating nanopore errors
 We generally want full-length sequences, as this is what we get from amplicon sequencing:
 ```
 badread simulate --length 15000,100 --reference test_basic_long_read_no_error.fa --quantity 50x | gzip > reads.fastq.gz
@@ -53,15 +54,55 @@ Generating read identities from a beta distribution:
   50        55        60        65        70        75        80        85        90        95        100
 ```
 
-## Align sequences to the genome
+### Align sequences to the genome
 
 ```
 minimap2 -a minimap_alignment_reference_2024_07_31.fa reads.fastq.gz > 2024_07_31_aligned_simulated_reads.sam
 ```
-## Convert to BAM, sort, index
+### Convert to BAM, sort, index
 
 ```
 samtools view -b -h 2024_07_31_aligned_simulated_reads.sam > 2024_07_31_aligned_simulated_reads.bam
 samtools sort 2024_07_31_aligned_simulated_reads.bam > 2024_07_31_aligned_simulated_reads_sorted.bam
 samtools index 2024_07_31_aligned_simulated_reads_sorted.bam
+```
+
+## Simulate non-error prone reads
+
+After running ipython notebook:
+```
+gzip simulation/test_basic_long_read_no_error.fq
+```
+
+### Align sequences to the genome
+
+```
+minimap2 -a minimap_alignment_reference_2024_07_31.fa test_basic_long_read_no_error.fq.gz > 2024_07_31_aligned_perfect_reads.sam
+```
+### Convert to BAM, sort, index
+
+```
+samtools view -b -h 2024_07_31_aligned_perfect_reads.sam > 2024_07_31_aligned_perfect_reads.bam
+samtools sort 2024_07_31_aligned_perfect_reads.bam > 2024_07_31_aligned_perfect_reads_sorted.bam
+samtools index 2024_07_31_aligned_perfect_reads_sorted.bam
+```
+
+## Simulate non-error prone reads with three barcodes
+
+After running ipython notebook:
+```
+gzip simulation/test_basic_long_read_no_error_3code.fq
+```
+
+### Align sequences to the genome
+
+```
+minimap2 -a minimap_alignment_reference_2024_07_31.fa test_basic_long_read_no_error_3code.fq.gz > 2024_07_31_aligned_perfect_reads_tripple.sam
+```
+### Convert to BAM, sort, index
+
+```
+samtools view -b -h 2024_07_31_aligned_perfect_reads_tripple.sam > 2024_07_31_aligned_perfect_reads_tripple.bam
+samtools sort 2024_07_31_aligned_perfect_reads_tripple.bam > 2024_07_31_aligned_perfect_reads_tripple_sorted.bam
+samtools index 2024_07_31_aligned_perfect_reads_tripple_sorted.bam
 ```
